@@ -88,3 +88,53 @@ Faute de référence chez les fournisseurs autorisés ou pour tenir le budget :
 - [x] Filament : 1,75 mm confirmé pour l'imprimante du FabLab.
 - [ ] Caméra B0506 encore en stock.
 - [ ] Total final sur le site Gotronic, livraison offerte en point relais.
+
+## 6. Commande passée (validée le 26/11/2026, en attente de commande)
+
+D'après la liste validée par le CESI. Total : **186,50 € TTC** (25 lignes).
+
+| N° CESI | Article | Qté | Total TTC (€) |
+|---------|---------|-----|---------------|
+| #252 | Caméra USB 1080p Arducam B0506 | 1 | 55,90 |
+| #253 | Moteur NEMA 17 17HS19-2004S1 | 1 | 19,50 |
+| #254 | Filament PLA noir 1,75 mm, 1 kg | 1 | 17,60 |
+| #256 | Bloc secteur 12 V 2 A | 1 | 11,90 |
+| #257 | Assortiment de 610 résistances E12 | 1 | 11,90 |
+| #258 | Ruban LED blanc 5 V, 50 cm | 1 | 9,90 |
+| #260 | Câbles Dupont mâle-femelle, lot de 65 | 1 | 7,50 |
+| #261 | Câbles Dupont mâle-femelle, lot de 65 (doublon de #260 ?) | 1 | 7,50 |
+| #262 | Servomoteur FS90MG | 1 | 7,20 |
+| #263 | Driver DRV8825 | 2 | 6,80 |
+| #264 | Barrière infrarouge ADA2167 | 1 | 4,90 |
+| #265 | Barrette femelle 1 × 36 | 1 | 4,70 |
+| #266 | Roulement 608 | 4 | 4,40 |
+| #267 | Capteur à fourche ST056 | 1 | 2,70 |
+| #268 | Régulateur LM2596 GT134 | 1 | 2,70 |
+| #269 | Plaque à pastilles 70 × 90 | 1 | 2,40 |
+| #270 | Fiche d'alimentation femelle vers bornier | 1 | 1,90 |
+| #271 | Vis M3 × 16 mm tête fraisée, sachet de 10 | 2 | 1,60 |
+| #272 | Transistor IRLZ34N | 1 | 1,25 |
+| #273 | Bornier à vis 5,08 mm | 5 | 1,50 |
+| #274 | Vis M3 × 10 mm tête fraisée, sachet de 10 | 2 | 1,00 |
+| #275 | Porte-fusible PF2 | 1 | 0,65 |
+| #276 | Fusible rapide 3,15 A | 2 | 0,50 |
+| #277 | Condensateur 100 µF 25 V | 2 | 0,40 |
+| #278 | Écrous M3, sachet de 10 | 2 | 0,20 |
+| | **Total** | | **186,50** |
+
+### 6.1 Écarts avec le §1
+
+| Article | Écart | Suite |
+|---------|-------|-------|
+| Carte ESP32 DevKitC (C1) | Non commandée | Une carte ESP32 est récupérée par l'équipe. Vérifier qu'elle a ≥ 30 broches utilisables et son connecteur USB (câble de données adapté) |
+| Bouton d'arrêt d'urgence (A4) | **Non commandé** | Reste à commander (7,50 €, [Gotronic](https://www.gotronic.fr/art-bouton-arret-urgence-40369.htm)) ou à emprunter au FabLab |
+| Câbles Dupont M-F | 2 lignes (#260 et #261) | Probable doublon : à faire retirer si ce n'est pas voulu (−7,50 €) |
+| Bornier à vis 5,08 mm | 5 au lieu de 4 | Sans conséquence (+0,30 €) |
+| Écrous M3 | 0,20 € au lieu de 0,40 € | Prix du CESI |
+
+### 6.2 Reste à se procurer (hors commande)
+
+- Bouton d'arrêt d'urgence (voir ci-dessus).
+- Câble USB de **données** adapté à l'ESP32 récupéré.
+- La liste du §2 à demander au FabLab : plaque d'essai et câbles Dupont mâle-mâle, fil de câblage, ≈ 75 g de PLA blanc (ou papier calque), étain et gaine thermorétractable, inserts M3 si besoin.
+- Plus tard, selon les essais de vision : un objectif M12 de 8 ou 12 mm (`08` §5).
