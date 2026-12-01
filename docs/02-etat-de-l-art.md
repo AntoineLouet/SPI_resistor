@@ -1,7 +1,7 @@
 # État de l'art — Trieur automatique de résistances
 
 > Partie « État de l'art » du rapport, sur le plan du rapport de l'an dernier : solutions existantes, synthèse comparative, législation et normes. Les choix technologiques détaillés sont dans [`03-architecture-et-alternatives.md`](03-architecture-et-alternatives.md).
-> Rédigé le 12/10/2026.
+> Rédigé le 12/10/2026, mis à jour le 01/12/2026 avec les composants commandés ([`09-bon-de-commande.md`](09-bon-de-commande.md)).
 
 ## 1. Introduction
 
@@ -187,9 +187,10 @@ Notre trieur se place sur la voie la moins aboutie mais la plus riche : lire le 
 Rappel des choix déjà pris ou pressentis (voir `decisions.md`) :
 
 - **Alimentation** : la résistance est déposée à la main dans une gouttière en V, une à la fois (F1), avec une trémie automatique en amélioration.
-- **Lecture** : caméra USB à objectif M12 dans une boîte noire à dôme diffusant et bande LED. Un PC analyse l'image avec OpenCV et décode la valeur, contrôlée par la série E12.
-- **Tri** : l'ESP32 reçoit le numéro de bac par liaison USB série. Il tourne un plateau de 13 bacs (12 valeurs E12 et un bac de rejet) avec un moteur NEMA 17 et un capteur de position. Il ouvre ensuite une trappe à servo, et une barrière infrarouge confirme la chute de la pièce.
-- **Coût** : environ 170 € de matériel, options comprises jusqu'à environ 200 € (`07-liste-composants.md`).
+- **Lecture** : caméra USB 1080p Arducam B0506 (capteur OV2710, objectif M12, filtre IR) dans une boîte noire imprimée, éclairée par un ruban LED blanc derrière un diffuseur. Un PC analyse l'image avec OpenCV et décode la valeur, contrôlée par la série E12.
+- **Tri** : une carte ESP32 DevKitC reçoit le numéro de bac par liaison USB série. Elle tourne un plateau imprimé de 13 bacs (12 valeurs E12 et un bac de rejet), posé sur 4 roulements 608, avec un moteur NEMA 17 (17HS19-2004S1) et un driver DRV8825. Un capteur à fourche donne la position de référence. Un servo FS90MG ouvre ensuite la trappe, et une barrière infrarouge (Adafruit 2167) confirme la chute de la pièce.
+- **Sécurité** : bloc secteur 12 V marqué CE, fusible 3,15 A et bouton d'arrêt d'urgence sur l'alimentation des actionneurs.
+- **Coût** : 199,85 € TTC, en une seule commande Gotronic passée par le CESI (`09-bon-de-commande.md`).
 
 ### 6.2 Comparaison globale
 
@@ -205,7 +206,7 @@ Rappel des choix déjà pris ou pressentis (voir `decisions.md`) :
 | Erreur de lecture | Bac de rejet + contrôle E12 | Éjection en rebut | Non décrit | Non décrit | Arrondi à la valeur E la plus proche |
 | Cadence | À mesurer (quelques secondes par pièce visées) | 100 à 600 pièces/min | Lente | Jusqu'à 30 s par pièce (cible RIT) | Environ 3 s par pièce (Adarsh) |
 | Fiabilité publiée | À mesurer | Très élevée (contrôle à 100 %) | Non publiée | 60 % de tris justes (Queen's) | Élevée (mesure directe) |
-| Coût | Environ 170 à 200 € | 10 000 à plus de 130 000 € | Quelques centaines d'euros | Quelques centaines d'euros | Quelques dizaines à centaines d'euros |
+| Coût | 199,85 € | 10 000 à plus de 130 000 € | Quelques centaines d'euros | Quelques centaines d'euros | Quelques dizaines à centaines d'euros |
 
 *Tableau 8 : comparaison de notre trieur avec les solutions existantes*
 
@@ -227,7 +228,7 @@ Rappel des choix déjà pris ou pressentis (voir `decisions.md`) :
 
 - **Le seul trieur de résistances par couleur qui trie physiquement vers plus de 10 bacs** parmi ceux recensés : le projet Arduino UNO Q ne trie pas, celui de Queen's trie mal, et les trieurs multi-bacs mesurent tous électriquement.
 - **Une architecture de trieuse de vis appliquée à la lecture de couleur** : poste de lecture fixe et éclairé, plateau de bacs indexé, contrôle de chute.
-- **Un coût environ 100 fois plus faible qu'une trieuse industrielle** (environ 200 € contre plus de 10 000 €), en contrepartie d'une alimentation manuelle et d'une cadence bien plus basse.
+- **Un coût environ 100 fois plus faible qu'une trieuse industrielle** (199,85 € contre plus de 10 000 €), en contrepartie d'une alimentation manuelle et d'une cadence bien plus basse.
 - **Une gestion explicite des erreurs** (bac de rejet, contrôle E12, barrière de chute), que les prototypes de résistances recensés ne décrivent pas.
 
 ### 6.5 Verrous techniques identifiés
@@ -242,18 +243,31 @@ Rappel des choix déjà pris ou pressentis (voir `decisions.md`) :
 | Verrou | Choix proposé | Justification |
 |---|---|---|
 | Lecture couleur | OpenCV classique (HSV/Lab + seuils), sans deep learning au départ | Prouvé par le projet Arduino UNO Q ; pas de jeu de données à constituer |
-| Éclairage | Boîte noire, dôme diffusant, LED blanches, fond uniforme | Condition commune à tous les projets qui fonctionnent, vis comprises |
+| Éclairage | Boîte noire, diffuseur, ruban LED blanc 5 V commandé par un MOSFET IRLZ34N, fond uniforme | Condition commune à tous les projets qui fonctionnent, vis comprises |
 | Erreurs de lecture | Contrôle par la série E12 + bac de rejet | Une valeur hors série signale une erreur ; on ne trie pas au hasard |
 | Alimentation | Dépose manuelle dans une gouttière (F1), trémie en amélioration | Le bol vibrant des trieuses de vis est hors budget |
-| Tri | Plateau de 13 bacs sur moteur pas à pas NEMA 17, sous une trappe fixe | Un seul actionneur pour 13 bacs, solution classique des trieurs à bacs rotatifs |
-| Commande | PC (vision) + ESP32 (moteurs), reliés en USB série | Séparation des rôles éprouvée (Aad, Cornell, Raspberry Pi + Arduino) |
+| Tri | Plateau imprimé de 13 bacs sur 4 roulements 608, moteur NEMA 17 + driver DRV8825, sous une trappe fixe à servo | Un seul actionneur pour 13 bacs, solution classique des trieurs à bacs rotatifs |
+| Commande | PC (vision) + ESP32 DevKitC (moteurs et capteurs), reliés en USB série | Séparation des rôles éprouvée (Aad, Cornell, Raspberry Pi + Arduino) |
 | Périmètre | Résistances à 4 anneaux, une décade E12 | Le cas le plus répandu ; 5 anneaux en évolution |
 
 *Tableau 10 : choix proposés pour notre trieur*
 
 **Option d'amélioration** : ajouter un contact de mesure au poste de lecture. Mesure et vision se vérifieraient mutuellement, ce qu'aucun projet recensé ne fait.
 
-### 6.7 Questions ouvertes pour l'équipe
+### 6.7 Des enseignements de l'état de l'art aux composants commandés
+
+| Enseignement de l'état de l'art | Composant commandé | Point à vérifier aux essais |
+|---|---|---|
+| L'éclairage décide de la fiabilité de lecture (Queen's, JETSUR, trieuses de vis) | Ruban LED blanc froid 5 V, 160 LED, derrière un diffuseur | Le ruban n'a pas d'IRC garanti ≥ 90 comme prévu : vérifier que marron, rouge et orange restent bien séparés |
+| Mise au point fixe et reproductible, pas d'autofocus | Arducam B0506 à objectif M12 | Distance de travail et champ avec l'objectif fourni (`08` §5) ; un objectif de 8 ou 12 mm peut rester nécessaire |
+| Le plateau tournant indexé par moteur pas à pas est une solution éprouvée ([US 6354590](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6354590), Trinity) | NEMA 17 17HS19-2004S1 + DRV8825, capteur à fourche ST056 | Courant du driver réglé vers 0,6 A (bloc de 2 A) ; drapeau imprimé assez fin pour la fente de 2 mm |
+| Vérifier la sortie de chaque pièce, comme les trieuses industrielles | Barrière infrarouge Adafruit 2167 | Portée de 25 cm suffisante ; une résistance de rappel de 10 kΩ est nécessaire |
+| Pas d'air comprimé dans un atelier étudiant | Servo FS90MG à pignons métal pour la trappe | Couple suffisant si une patte accroche le volet |
+| Une machine à pièces mobiles doit pouvoir être arrêtée (directive Machines, partie 7) | Bouton d'arrêt d'urgence, fusible 3,15 A, bloc secteur CE | Arrêt d'urgence câblé sur le 12 V des actionneurs uniquement |
+
+*Tableau 11 : composants commandés et ce qu'ils doivent prouver*
+
+### 6.8 Questions ouvertes pour l'équipe
 
 - Quelle cadence cible (secondes par résistance) ? Le RIT visait moins de 30 s.
 - Quel taux de lecture correcte fixe-t-on comme critère de réussite ?
@@ -273,7 +287,7 @@ Le volet alimentaire du projet de l'an dernier ne s'applique plus. Pour un trieu
 | Sécurité photobiologique | IEC 62471 | Éclairage LED de la chambre de prise de vue : LED courantes, groupe de risque à vérifier sur la fiche technique |
 | Déchets électroniques | Directive DEEE 2012/19/UE, RoHS 2011/65/UE | Composants conformes RoHS, résistances rejetées et prototype en fin de vie à recycler |
 
-*Tableau 11 : textes réglementaires et normes applicables*
+*Tableau 12 : textes réglementaires et normes applicables*
 
 La protection des données (RGPD) est hors sujet : les images ne contiennent que des composants.
 
