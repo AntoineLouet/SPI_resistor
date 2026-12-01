@@ -18,7 +18,7 @@
 | Éclairage | Bande LED à fort rendu des couleurs sous un dôme blanc imprimé (L3), polarisation (L4) en option | Pressenti (D6) | `05` §2 |
 | Commande | ESP32 classique, liaison USB série avec le PC | Pris (D3) / pressenti (D10) | `06` §2 |
 | Arrivée des pièces | Dépôt manuel, une pièce à la fois (F1) | Pressenti (D8) | `05` §3.2 |
-| Achats | Consommables par le CESI, le reste sur AliExpress aux frais de l'équipe | Pris (D15) | §2 |
+| Achats | ~~Consommables par le CESI, le reste sur AliExpress~~ → **tout par le CESI, 200 € max** | Pris (D16) | `09` |
 
 ### 1.1 Justification des trois choix qui fixent la liste
 
@@ -34,6 +34,8 @@
 
 ## 2. Qui paie quoi
 
+> ⚠️ **Remplacé par D16** : tout passe par le CESI, plafond 200 €. Le bon de commande priorisé est dans [`09-bon-de-commande.md`](09-bon-de-commande.md). Les prix ci-dessous (AliExpress) sont à relever d'environ 50 % chez un distributeur français.
+
 - **Le CESI paie les consommables** : ce qui est consommé pendant le projet ou rendu à la fin (restes de filament, résistances de test). Commande passée par le responsable de formation.
 - **L'équipe paie tout ce qui reste sur la machine**, pour pouvoir la garder après le projet. Commande sur **AliExpress**.
 
@@ -46,7 +48,7 @@
 
 | Réf. | Article | Spécification à respecter | Qté | Prix estimé (€) |
 |------|---------|---------------------------|-----|-----------------|
-| K1 | Filament PLA noir mat | **1,75 mm** ⚠️ (2,85 mm si l'imprimante du FabLab est une Ultimaker), bobine de 1 kg. Le noir mat limite les reflets dans la boîte | 1 | 22,00 |
+| K1 | Filament PLA noir mat | **1,75 mm** (confirmé), bobine de 1 kg. Le noir mat limite les reflets dans la boîte | 1 | 22,00 |
 | K2 | Filament PLA blanc | Même diamètre que K1. Bobine de 250 ou 500 g si le fournisseur en propose, sinon 1 kg | 1 | 22,00 |
 | K3 | Assortiment de résistances E12, film carbone 5 % | ¼ W, **4 bandes**, corps beige. Toutes les valeurs E12 d'au moins 10 Ω à 1 MΩ, **au moins 10 pièces par valeur**. Vérifier la liste des valeurs : beaucoup de kits sautent 1,2 k, 3,9 k ou 8,2 k et ajoutent des valeurs E24 (2 k, 5,1 k) | 1 | 12,00 |
 | K4 | Assortiment de résistances film métal 1 % | ¼ W, 5 bandes, corps bleu, au moins 10 pièces par valeur. Sert à tester la vision sur des corps bleus (bagues bleues masquées, `05` §2.4) | 1 | 8,00 |
